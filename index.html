@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diseña Sueños — Agenda tu cita</title>
+  <meta name="description" content="Diseña Sueños. Diseño e imagen profesional. Agenda tu cita en línea en menos de un minuto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --ink: #1c1b19;
+      --muted: #6f6a63;
+      --line: #e7e2da;
+      --accent: #b08d57;
+      --accent-soft: #f3ece1;
+      --radius: 14px;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(250, 248, 245, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; letter-spacing: .02em; }
+    .logo span { color: var(--accent); font-style: italic; }
+    .nav ul { display: flex; gap: 2rem; list-style: none; font-size: .9rem; color: var(--muted); }
+    .nav ul a:hover { color: var(--ink); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      padding: .85rem 1.6rem; border-radius: 999px;
+      font: 500 .9rem var(--sans); letter-spacing: .02em;
+      border: 1px solid var(--ink); background: var(--ink); color: #fff;
+      cursor: pointer; transition: all .25s ease;
+    }
+    .btn:hover { background: transparent; color: var(--ink); }
+    .btn.ghost { background: transparent; color: var(--ink); }
+    .btn.ghost:hover { background: var(--ink); color: #fff; }
+    .btn:disabled { opacity: .35; cursor: not-allowed; background: var(--ink); color: #fff; }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 7rem 0 6rem; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-size: .75rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-weight: 400;
+      font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.05; letter-spacing: -.01em;
+      max-width: 14ch; margin: 0 auto 1.5rem;
+    }
+    .hero h1 em { color: var(--accent); }
+    .hero p { color: var(--muted); max-width: 52ch; margin: 0 auto 2.5rem; font-size: 1.05rem; font-weight: 300; }
+    .hero .actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 6rem 0; }
+    .section-head { text-align: center; margin-bottom: 3.5rem; }
+    .section-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; }
+    .section-head p { color: var(--muted); margin-top: .75rem; font-weight: 300; }
+    .divider { border-top: 1px solid var(--line); }
+
+    /* Services */
+    .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .service { background: var(--surface); padding: 2.5rem 2rem; transition: background .25s; }
+    .service:hover { background: var(--accent-soft); }
+    .service .num { font-family: var(--serif); font-size: 1rem; color: var(--accent); font-style: italic; }
+    .service h3 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; margin: .75rem 0 .5rem; }
+    .service p { color: var(--muted); font-size: .92rem; font-weight: 300; }
+
+    /* Process */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 3rem; }
+    .step h4 { font-weight: 500; font-size: 1rem; margin: 1rem 0 .4rem; }
+    .step p { color: var(--muted); font-size: .92rem; font-weight: 300; }
+    .step .circle { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); display: grid; place-items: center; font-family: var(--serif); font-size: 1.2rem; }
+
+    /* ---------- Booking ---------- */
+    .booking {
+      background: var(--surface); border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px);
+      display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden;
+      box-shadow: 0 30px 60px -40px rgba(28, 27, 25, .25);
+    }
+    .booking-left { padding: 2.5rem; border-right: 1px solid var(--line); }
+    .booking-right { padding: 2.5rem; background: #fdfcfa; }
+    .label { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; display: block; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+    .chip {
+      padding: .55rem 1rem; border-radius: 999px; border: 1px solid var(--line);
+      background: transparent; font: 400 .85rem var(--sans); color: var(--ink); cursor: pointer; transition: all .2s;
+    }
+    .chip:hover { border-color: var(--ink); }
+    .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .cal-head strong { font-family: var(--serif); font-weight: 500; font-size: 1.35rem; }
+    .cal-nav { display: flex; gap: .4rem; }
+    .icon-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; font-size: 1rem; color: var(--ink); transition: all .2s; }
+    .icon-btn:hover:not(:disabled) { border-color: var(--ink); }
+    .icon-btn:disabled { opacity: .3; cursor: not-allowed; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: .3rem; text-align: center; }
+    .cal-grid .dow { font-size: .7rem; letter-spacing: .1em; color: var(--muted); padding: .4rem 0; text-transform: uppercase; }
+    .day {
+      aspect-ratio: 1; border-radius: 50%; border: 1px solid transparent; background: transparent;
+      font: 400 .9rem var(--sans); color: var(--ink); cursor: pointer; transition: all .2s;
+    }
+    .day:hover:not(:disabled) { border-color: var(--ink); }
+    .day:disabled { color: #c9c3ba; cursor: default; }
+    .day.today { box-shadow: inset 0 0 0 1px var(--accent); }
+    .day.selected { background: var(--ink); color: #fff; }
+
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-bottom: 2rem; }
+    .slots .chip { text-align: center; }
+    .slots .chip:disabled { opacity: .3; cursor: not-allowed; text-decoration: line-through; }
+    .empty { color: var(--muted); font-size: .9rem; font-weight: 300; margin-bottom: 2rem; padding: 1.25rem; border: 1px dashed var(--line); border-radius: 10px; text-align: center; }
+
+    .field { margin-bottom: 1rem; }
+    .field input, .field textarea {
+      width: 100%; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 10px;
+      font: 400 .92rem var(--sans); color: var(--ink); background: var(--surface); transition: border-color .2s;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
+    .field textarea { resize: vertical; min-height: 80px; }
+    .summary { font-size: .88rem; color: var(--muted); margin: 1.25rem 0; padding: 1rem 1.1rem; background: var(--accent-soft); border-radius: 10px; }
+    .summary strong { color: var(--ink); font-weight: 500; }
+    .booking .btn { width: 100%; }
+    .note { font-size: .75rem; color: var(--muted); text-align: center; margin-top: .9rem; }
+
+    .confirm { display: none; text-align: center; padding: 3rem 1rem; }
+    .confirm.show { display: block; }
+    .confirm .check { width: 64px; height: 64px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-size: 1.8rem; margin: 0 auto 1.25rem; }
+    .confirm h3 { font-family: var(--serif); font-weight: 400; font-size: 2rem; margin-bottom: .5rem; }
+    .confirm p { color: var(--muted); font-weight: 300; margin-bottom: 1.5rem; }
+
+    /* Quote */
+    .quote { text-align: center; }
+    .quote blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.3; max-width: 28ch; margin: 0 auto 1.25rem; }
+    .quote cite { font-style: normal; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 3rem 0; }
+    .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; }
+    .foot .links { display: flex; gap: 1.75rem; font-size: .88rem; color: var(--muted); }
+    .foot .links a:hover { color: var(--ink); }
+    .foot small { color: var(--muted); font-size: .8rem; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (max-width: 860px) {
+      .nav ul { display: none; }
+      .booking { grid-template-columns: 1fr; }
+      .booking-left { border-right: 0; border-bottom: 1px solid var(--line); }
+      .booking-left, .booking-right { padding: 1.75rem; }
+      .hero { padding: 5rem 0 4rem; }
+      section { padding: 4.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Diseña <span>Sueños</span></a>
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#agenda">Agenda</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <a href="#agenda" class="btn">Agendar cita</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container reveal">
+        <span class="eyebrow">Diseño · Imagen · Identidad</span>
+        <h1>Damos forma a lo que <em>imaginas</em></h1>
+        <p>Creamos piezas visuales con intención: claras, elegantes y hechas a tu medida. Reserva una cita y empecemos a diseñar tu próximo sueño.</p>
+        <div class="actions">
+          <a href="#agenda" class="btn">Reservar ahora</a>
+          <a href="#servicios" class="btn ghost">Ver servicios</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="divider">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Servicios</span>
+          <h2>Lo que hacemos</h2>
+          <p>Soluciones de diseño pensadas para crecer contigo.</p>
+        </div>
+        <div class="services reveal">
+          <article class="service">
+            <span class="num">01</span>
+            <h3>Identidad de marca</h3>
+            <p>Logotipo, paleta, tipografía y manual de marca para una imagen coherente.</p>
+          </article>
+          <article class="service">
+            <span class="num">02</span>
+            <h3>Diseño gráfico</h3>
+            <p>Flyers, tarjetas, invitaciones y piezas impresas con acabado profesional.</p>
+          </article>
+          <article class="service">
+            <span class="num">03</span>
+            <h3>Redes sociales</h3>
+            <p>Plantillas y contenido visual que mantiene tu feed consistente y atractivo.</p>
+          </article>
+          <article class="service">
+            <span class="num">04</span>
+            <h3>Asesoría creativa</h3>
+            <p>Una sesión para aterrizar ideas, definir estilo y planear tu proyecto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso -->
+    <section id="proceso" class="divider">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Proceso</span>
+          <h2>Simple, de principio a fin</h2>
+        </div>
+        <div class="steps reveal">
+          <div class="step"><div class="circle">1</div><h4>Agenda</h4><p>Elige el servicio, el día y la hora que mejor te funcionen.</p></div>
+          <div class="step"><div class="circle">2</div><h4>Conversamos</h4><p>Escuchamos tu idea, tus objetivos y el estilo que buscas.</p></div>
+          <div class="step"><div class="circle">3</div><h4>Diseñamos</h4><p>Desarrollamos propuestas y las afinamos contigo.</p></div>
+          <div class="step"><div class="circle">4</div><h4>Entregamos</h4><p>Recibes tus archivos finales listos para usar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agenda -->
+    <section id="agenda" class="divider">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Agenda</span>
+          <h2>Reserva tu cita</h2>
+          <p>Selecciona servicio, fecha y horario. Te confirmamos en breve.</p>
+        </div>
+
+        <div class="booking reveal">
+          <!-- Paso 1 y 2 -->
+          <div class="booking-left">
+            <span class="label">1 · Servicio</span>
+            <div class="chips" id="services"></div>
+
+            <span class="label">2 · Fecha</span>
+            <div class="cal-head">
+              <strong id="monthLabel"></strong>
+              <div class="cal-nav">
+                <button class="icon-btn" id="prevMonth" aria-label="Mes anterior">‹</button>
+                <button class="icon-btn" id="nextMonth" aria-label="Mes siguiente">›</button>
+              </div>
+            </div>
+            <div class="cal-grid" id="calendar"></div>
+          </div>
+
+          <!-- Paso 3 y 4 -->
+          <div class="booking-right">
+            <form id="bookingForm" novalidate>
+              <span class="label">3 · Horario</span>
+              <div id="slotsWrap"><div class="empty">Elige una fecha para ver los horarios disponibles.</div></div>
+
+              <span class="label">4 · Tus datos</span>
+              <div class="field"><input type="text" id="name" placeholder="Nombre completo" required autocomplete="name" /></div>
+              <div class="field"><input type="tel" id="phone" placeholder="Teléfono / WhatsApp" required autocomplete="tel" /></div>
+              <div class="field"><input type="email" id="email" placeholder="Correo electrónico (opcional)" autocomplete="email" /></div>
+              <div class="field"><textarea id="notes" placeholder="Cuéntanos brevemente sobre tu proyecto (opcional)"></textarea></div>
+
+              <div class="summary" id="summary">Completa los pasos para ver el resumen de tu cita.</div>
+              <button type="submit" class="btn" id="submitBtn" disabled>Confirmar cita</button>
+              <p class="note">Al confirmar se abrirá WhatsApp con tu solicitud lista para enviar.</p>
+            </form>
+
+            <div class="confirm" id="confirm">
+              <div class="check">✓</div>
+              <h3>¡Solicitud lista!</h3>
+              <p id="confirmText"></p>
+              <button class="btn ghost" id="newBooking">Agendar otra cita</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Frase -->
+    <section class="divider quote">
+      <div class="container reveal">
+        <blockquote>“Todo gran diseño comienza con un sueño bien escuchado.”</blockquote>
+        <cite>Diseña Sueños</cite>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="container foot">
+      <a href="#" class="logo">Diseña <span>Sueños</span></a>
+      <div class="links">
+        <a href="#" id="waLink" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#" id="igLink" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" id="mailLink">Correo</a>
+      </div>
+      <small>© <span id="year"></span> Diseña Sueños. Todos los derechos reservados.</small>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+       CONFIGURACIÓN — edita estos valores con los de tu negocio
+       ========================================================= */
+    const CONFIG = {
+      whatsapp: "5492964564860",          // Número con código de país, sin + ni espacios
+      email: "contacto@disenasuenos.com",   // Tu correo
+      instagram: "https://instagram.com/",  // Tu perfil
+      services: [
+        { name: "Identidad de marca", duration: 60 },
+        { name: "Diseño gráfico",     duration: 45 },
+        { name: "Redes sociales",     duration: 45 },
+        { name: "Asesoría creativa",  duration: 30 },
+      ],
+      // Días laborales: 0=Dom, 1=Lun ... 6=Sáb
+      workDays: [1, 2, 3, 4, 5, 6],
+      // Horarios por día (Sábado con horario reducido)
+      hours: {
+        default: ["09:00", "10:00", "11:00", "12:00", "15:00", "16:00", "17:00", "18:00"],
+        6:       ["10:00", "11:00", "12:00", "13:00"],
+      },
+      maxDaysAhead: 60,
+    };
+
+    /* ---------- Estado ---------- */
+    const state = { service: null, date: null, time: null, view: new Date() };
+    state.view.setDate(1);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const maxDate = new Date(today); maxDate.setDate(maxDate.getDate() + CONFIG.maxDaysAhead);
+
+    const $ = (id) => document.getElementById(id);
+    const fmtDate = (d) => d.toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" });
+    const key = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+
+    /* Reservas guardadas en este navegador (para bloquear horarios ya tomados) */
+    const booked = JSON.parse(localStorage.getItem("ds_booked") || "{}");
+
+    /* ---------- Servicios ---------- */
+    CONFIG.services.forEach((s) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = s.name;
+      b.onclick = () => {
+        state.service = s;
+        document.querySelectorAll("#services .chip").forEach((c) => c.classList.remove("active"));
+        b.classList.add("active");
+        update();
+      };
+      $("services").appendChild(b);
+    });
+
+    /* ---------- Calendario ---------- */
+    function renderCalendar() {
+      const cal = $("calendar");
+      cal.innerHTML = "";
+      ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"].forEach((d) => {
+        const el = document.createElement("div"); el.className = "dow"; el.textContent = d; cal.appendChild(el);
+      });
+      const y = state.view.getFullYear(), m = state.view.getMonth();
+      const ml = state.view.toLocaleDateString("es-AR", { month: "long", year: "numeric" });
+      $("monthLabel").textContent = ml.charAt(0).toUpperCase() + ml.slice(1);
+
+      const offset = (new Date(y, m, 1).getDay() + 6) % 7;
+      for (let i = 0; i < offset; i++) cal.appendChild(document.createElement("div"));
+
+      const days = new Date(y, m + 1, 0).getDate();
+      for (let d = 1; d <= days; d++) {
+        const date = new Date(y, m, d);
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "day"; b.textContent = d;
+        const available = date >= today && date <= maxDate && CONFIG.workDays.includes(date.getDay());
+        b.disabled = !available;
+        if (date.getTime() === today.getTime()) b.classList.add("today");
+        if (state.date && date.getTime() === state.date.getTime()) b.classList.add("selected");
+        b.onclick = () => { state.date = date; state.time = null; renderCalendar(); renderSlots(); update(); };
+        cal.appendChild(b);
+      }
+
+      const firstOfThis = new Date(today.getFullYear(), today.getMonth(), 1);
+      $("prevMonth").disabled = state.view <= firstOfThis;
+      $("nextMonth").disabled = new Date(y, m + 1, 1) > maxDate;
+    }
+    $("prevMonth").onclick = () => { state.view.setMonth(state.view.getMonth() - 1); renderCalendar(); };
+    $("nextMonth").onclick = () => { state.view.setMonth(state.view.getMonth() + 1); renderCalendar(); };
+
+    /* ---------- Horarios ---------- */
+    function renderSlots() {
+      const wrap = $("slotsWrap");
+      if (!state.date) { wrap.innerHTML = '<div class="empty">Elige una fecha para ver los horarios disponibles.</div>'; return; }
+      const list = CONFIG.hours[state.date.getDay()] || CONFIG.hours.default;
+      const now = new Date();
+      const taken = booked[key(state.date)] || [];
+      const grid = document.createElement("div"); grid.className = "slots";
+      list.forEach((t) => {
+        const [h, mi] = t.split(":").map(Number);
+        const slotDate = new Date(state.date); slotDate.setHours(h, mi);
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = t;
+        b.disabled = slotDate <= now || taken.includes(t);
+        if (state.time === t) b.classList.add("active");
+        b.onclick = () => { state.time = t; renderSlots(); update(); };
+        grid.appendChild(b);
+      });
+      wrap.innerHTML = ""; wrap.appendChild(grid);
+    }
+
+    /* ---------- Resumen y validación ---------- */
+    function update() {
+      const name = $("name").value.trim(), phone = $("phone").value.trim();
+      const parts = [];
+      if (state.service) parts.push(`<strong>${state.service.name}</strong> (${state.service.duration} min)`);
+      if (state.date) parts.push(`el <strong>${fmtDate(state.date)}</strong>`);
+      if (state.time) parts.push(`a las <strong>${state.time}</strong>`);
+      $("summary").innerHTML = parts.length ? parts.join(" ") : "Completa los pasos para ver el resumen de tu cita.";
+      $("submitBtn").disabled = !(state.service && state.date && state.time && name.length > 1 && phone.replace(/\D/g, "").length >= 8);
+    }
+    ["name", "phone", "email", "notes"].forEach((id) => $(id).addEventListener("input", update));
+
+    /* ---------- Envío ---------- */
+    $("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const msg =
+`Hola, Diseña Sueños. Quiero agendar una cita:
+
+• Servicio: ${state.service.name}
+• Fecha: ${fmtDate(state.date)}
+• Hora: ${state.time}
+• Nombre: ${$("name").value.trim()}
+• Teléfono: ${$("phone").value.trim()}${$("email").value.trim() ? "\n• Correo: " + $("email").value.trim() : ""}${$("notes").value.trim() ? "\n• Proyecto: " + $("notes").value.trim() : ""}`;
+
+      const k = key(state.date);
+      booked[k] = [...(booked[k] || []), state.time];
+      localStorage.setItem("ds_booked", JSON.stringify(booked));
+
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+
+      $("confirmText").textContent = `${state.service.name} · ${fmtDate(state.date)} a las ${state.time}. Envía el mensaje de WhatsApp y te confirmaremos tu cita.`;
+      $("bookingForm").style.display = "none";
+      $("confirm").classList.add("show");
+    });
+
+    $("newBooking").onclick = () => {
+      state.service = state.date = state.time = null;
+      $("bookingForm").reset();
+      document.querySelectorAll("#services .chip").forEach((c) => c.classList.remove("active"));
+      $("confirm").classList.remove("show");
+      $("bookingForm").style.display = "";
+      renderCalendar(); renderSlots(); update();
+    };
+
+    /* ---------- Footer ---------- */
+    $("waLink").href = `https://wa.me/${CONFIG.whatsapp}`;
+    $("igLink").href = CONFIG.instagram;
+    $("mailLink").href = `mailto:${CONFIG.email}`;
+    $("year").textContent = new Date().getFullYear();
+
+    /* ---------- Animación de entrada ---------- */
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    renderCalendar(); update();
+  </script>
+</body>
+</html>
